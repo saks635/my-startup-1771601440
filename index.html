@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerCompass - Your AI-Driven Career Preparation Assistant</title>
+    <meta name="description" content="CareerCompass is an AI-driven career preparation assistant for university students. Design personalized career roadmaps, get tailored practice interviews, resume feedback, and skill-building exercises to confidently transition from campus to career.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4F46E5; /* Indigo 600 */
+            --primary-dark: #4338CA; /* Indigo 700 */
+            --secondary-color: #10B981; /* Emerald 500 */
+            --text-color: #1F2937; /* Gray 900 */
+            --text-light: #4B5563; /* Gray 600 */
+            --bg-light: #F9FAFB; /* Gray 50 */
+            --border-color: #E5E7EB; /* Gray 200 */
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        .grid { display: grid; }
+        .gap-8 { gap: 2rem; }
+        .gap-12 { gap: 3rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .shadow-md { box-shadow: var(--shadow-md); }
+        .bg-light { background-color: var(--bg-light); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-light);
+            transform: translateY(-1px);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+        }
+        p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        .lead {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--white);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        .nav-cta {
+            margin-left: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-light);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            color: var(--primary-color);
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero .lead {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+        }
+        .features-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        .feature-item {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .feature-item h3 {
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+        .feature-item p {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+        .feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            font-size: 1.8rem;
+        }
+
+        /* Value Proposition Section */
+        .value-prop {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 5rem 0;
+        }
+        .value-prop h2 {
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+        .value-prop p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.125rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .value-prop-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin-top: 3rem;
+        }
+        .value-prop-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .value-prop-item h3 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+        .value-prop-item p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .value-prop-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--bg-light);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        .cta-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .cta-section .lead {
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            padding: 3rem 0;
+            font-size: 0.9rem;
+        }
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--white);
+        }
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-cta {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero .lead { font-size: 1.2rem; }
+            .hero-actions { flex-direction: column; gap: 0.75rem; }
+            .features-grid, .value-prop-grid {
+                grid-template-columns: 1fr;
+            }
+            .py-12, .py-16, .py-20 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .hero, .features, .value-prop, .cta-section { padding-top: 3rem; padding-bottom: 3rem; }
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .lead { font-size: 1rem; }
+            .btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+        }
+    </style>
+    <!-- Font Awesome for icons (optional, but good for quick prototypes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">CareerCompass</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-cta">
+                <a href="pricing.html" class="btn btn-primary">Get Started Free</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Navigate Your Future with AI.</h1>
+                <p class="lead">CareerCompass empowers university students to confidently transition from campus to the workplace with personalized career roadmaps, AI-guided explanations, and actionable plans.</p>
+                <div class="hero-actions">
+                    <a href="pricing.html" class="btn btn-primary btn-lg">Start Your Career Journey</a>
+                    <a href="about.html" class="btn btn-secondary btn-lg">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features py-20">
+            <div class="container">
+                <h2 class="text-center mb-12">Unlock Your Potential with Smart Guidance</h2>
+                <div class="grid features-grid gap-8">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-map-signs"></i></div>
+                        <h3>Personalized Roadmaps</h3>
+                        <p>Align your academic strengths with industry opportunities to design a clear, actionable career path.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-microphone-alt"></i></div>
+                        <h3>Tailored Practice Interviews</h3>
+                        <p>Prepare for real-world scenarios with AI-generated interviews specific to your target roles.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+                        <h3>Resume & Cover Letter Feedback</h3>
+                        <p>Receive AI-driven suggestions to optimize your application materials for maximum impact.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Skill-Building Exercises</h3>
+                        <p>Identify knowledge gaps and access curated exercises to build essential professional skills.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Progress Tracking</h3>
+                        <p>Monitor your development and stay motivated as you move closer to your career goals.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                        <h3>AI-Guided Explanations</h3>
+                        <p>Understand complex professional concepts with clear, concise, and intelligent explanations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-prop py-20">
+            <div class="container text-center">
+                <h2>Why CareerCompass is Your Ultimate Career Partner</h2>
+                <p class="lead">We bridge the gap between academic potential and professional success, offering a unique blend of AI intelligence and personalized support.</p>
+                <div class="grid value-prop-grid gap-12">
+                    <div class="value-prop-item">
+                        <div class="value-prop-icon"><i class="fas fa-user-check"></i></div>
+                        <h3>Truly Personalized Guidance</h3>
+                        <p>No generic advice. Our AI understands your unique profile to craft a roadmap just for you.</p>
+                    </div>
+                    <div class="value-prop-item">
+                        <div class="value-prop-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h3>AI-Driven Industry Insights</h3>
+                        <p>Stay ahead with real-time data on industry trends and in-demand skills, powered by advanced AI.</p>
+                    </div>
+                    <div class="value-prop-item">
+                        <div class="value-prop-icon"><i class="fas fa-rocket"></i></div>
+                        <h3>Actionable & Clear Plans</h3>
+                        <p>Move beyond theory with concrete steps and exercises that lead directly to career readiness.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section py-20">
+            <div class="container">
+                <h2>Ready to Launch Your Career?</h2>
+                <p class="lead">Join thousands of students who are building their future with CareerCompass. Get started today and transform your career aspirations into reality.</p>
+                <a href="pricing.html" class="btn btn-primary btn-lg">Build Your Personalized Roadmap Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="index.html" class="footer-logo">CareerCompass</a>
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p>&copy; 2023 CareerCompass. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
